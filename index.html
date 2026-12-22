@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Dub-Dub-Go</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="toast" role="status"></p>
+<div id="prog" hidden><span id="progText"></span><progress id="progBar" max="1"></progress></div>
+<form id="login" class="gate" hidden>
+  <header><h1>Dub-Dub-Go</h1><h2>Their scene. Your voice.</h2></header>
+  <div><h2>Join the cast</h2>
+  <input id="loginName" maxlength="16" placeholder="Username" autocomplete="username" hidden>
+  <input id="loginEmail" type="email" placeholder="Email" autocomplete="email" required>
+  <input id="loginPass" type="password" minlength="6" placeholder="Password" autocomplete="current-password" required>
+  <button class="primary" id="loginGo">Sign in</button><button type="button" id="loginMode">Create an account</button></div>
+</form>
+<div id="app" hidden>
+  <nav id="rail"><a class="brand" href="./"><span>Dub-Dub-Go</span></a><button id="btnHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg><span>Home</span></button><button id="btnClips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Explore</span></button><button id="btnReels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM10 9l5 3-5 3z"/></svg><span>Reels</span></button><button id="btnProfile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v6H9zM4 21v-6h16v6"/></svg><span>Profile</span></button><button id="btnCreate" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Create</span></button></nav>
+  <main id="home">
+    <div class="column">
+      <section class="composer"><h2>What are you dubbing today?</h2><div class="row"><button id="btnSolo" class="primary">Play solo</button><button id="btnJoin">Join with code</button><button id="btnRandom">Join random</button></div></section>
+      <h1 class="quote">“Their scene. <em>Your voice.</em>”</h1>
+      <article id="post" hidden>
+        <button id="hBy" class="who"></button><h3 id="hTitle"></h3>
+        <div class="stage"><video id="hvideo" playsinline preload="auto" crossorigin="anonymous"></video><button id="hPlay" class="primary" hidden></button></div>
+        <button id="hOpen"></button>
+      </article>
+      <p id="noPost" class="composer" hidden>No dubs yet. Play a round and publish the first one.</p>
+    </div>
+    <aside class="side"><section><h3>How to play</h3><ol><li>Pick a clip in Explore and create a room.</li><li>Invite one player for each role. Solo play uses one-role clips.</li><li>Watch once, then record your lines after the beep.</li><li>Hear the full dub and publish it.</li></ol></section></aside>
+  </main>
+  <main id="room" hidden>
+    <div class="bar"><button id="btnLeave">Exit</button><div class="title"><b id="roomName"></b><div aria-live="polite"><span id="banner"></span> <strong id="count2"></strong></div></div><button id="btnShare">Invite</button></div>
+    <div class="split">
+      <div>
+        <div class="stage"><video id="video" playsinline preload="auto" crossorigin="anonymous"></video><div id="count"></div><div id="sub"></div><div id="busy" hidden>Preparing audio</div></div>
+        <div id="strip"></div>
+        <div id="clipBar"><b id="clipTitle"></b><a id="clipLink" target="_blank" rel="noopener" hidden>Open movie link</a><label class="check"><input id="subsOn" type="checkbox" checked> Subtitles</label></div>
+        <canvas id="wave" width="1000" height="220"></canvas>
+      </div>
+      <aside class="talk">
+        <div class="tabs" role="tablist"><button data-tab="status">Status</button><button data-tab="roles">Roles</button><button data-tab="chat">Chat</button></div>
+        <section data-panel="status"><p id="roomCode"></p><p id="hint"></p><ul id="players"></ul>
+          <div class="group"><button id="start" class="primary">Start round</button><button id="resume" class="primary">Record my lines</button><button id="force">Skip to review</button></div>
+          <div class="group"><button id="playAll" class="primary">Play for everyone</button><button id="replay">Replay clip</button><button id="download">Download</button></div>
+          <div class="group"><button id="publish" class="primary">Publish</button><button id="next">Next clip</button></div></section>
+        <section data-panel="roles" id="board"></section>
+        <section data-panel="chat"><ul id="chatLog"></ul><form id="chatForm" class="row"><input id="chatText" maxlength="200" placeholder="Message"><button>Send</button></form></section>
+      </aside>
+    </div>
+  </main>
+  <main id="clipsView" hidden><div class="filters"><h2>Explore</h2>
+    <select id="fRole" aria-label="Number of roles"><option value="0">All roles</option><option value="1">1 role</option><option value="2">2 roles</option><option value="3">3 roles</option><option value="4">4 roles</option></select>
+    <select id="fSort" aria-label="Sort clips"><option value="rand">Random</option><option value="new">Newest</option><option value="liked">Most liked</option><option value="mine">My likes</option><option value="az">A to Z</option></select></div><div id="grid"></div><div class="pager"><button id="prev">Previous</button><span id="pageNo" class="row"></span><button id="nextPage">Next</button></div></main>
+  <main id="reels" hidden>
+    <div class="screen"><div class="stage"><video id="rvideo" playsinline preload="auto" crossorigin="anonymous"></video></div>
+      <div class="actions"><button id="rPlay" class="primary">Play</button><button id="rLike">♡</button><button id="rShare">Share</button><button id="rDown">Download</button><button id="rDelete" class="danger" hidden>Delete post</button><button id="rPrev">Previous</button><button id="rNext">Next</button><button id="rAuto"></button></div><small id="rPos"></small>
+      <button id="rAuthor" class="who"></button><h2 id="rTitle"></h2><p id="rBy"></p><small id="rPlayers"></small></div>
+    <aside><h3>Comments <small id="cmCount"></small></h3><ul id="rComments"></ul><form id="cmForm" class="row"><input id="cmText" maxlength="200" placeholder="Add a comment" required><button>Post</button></form></aside>
+  </main>
+  <main id="profile" hidden><div class="page">
+    <div class="cover"></div><div class="pad">
+    <div id="avatar"></div><div class="phead"><h2 id="pfTitle"></h2><button id="btnSettings">⚙ Settings</button></div><p id="bioText"></p>
+    <div class="stats"><span><b id="sPosts">0</b>posts</span><span><b id="sLikes">0</b>likes received</span><span id="linesStat"><b id="sLines">0</b>lines dubbed</span></div>
+    <button id="pfBack" class="primary" hidden>Back to room</button>
+    <h3>Posts</h3><div id="posts"></div>
+
+  </div></div>
+  <footer id="social"><a href="https://instagram.com/">Instagram</a><a href="https://linkedin.com/">LinkedIn</a><a href="https://youtube.com/">YouTube</a><a href="https://github.com/">GitHub</a><a id="donate" href="https://example.com/donate" target="_blank" rel="noopener">♥ Donate</a></footer></main>
+</div>
+<dialog id="drawer"><div><form method="dialog" class="phead"><h2>Settings</h2><button>✕ Close</button></form>
+    
+      <div class="settings">
+        <label for="pfName">Username</label><form id="pfForm" class="row"><input id="pfName" maxlength="16" required><button>Save</button></form>
+        <label for="pfBio">Bio</label><form id="bioForm" class="row"><input id="pfBio" maxlength="120"><button>Save</button></form>
+        <span>Theme</span><button id="btnTheme"></button>
+        <span>Test Mic</span><div class="row"><button id="btnMic">Test</button><meter id="level" max="100"></meter></div>
+        <span>Log out</span><button id="btnLogout">Log out</button>
+        <span>Delete Account</span><button id="btnDelete" class="danger">Delete Account</button>
+      </div>
+    <h3>Players in this room</h3><ul id="pfPlayers"></ul>
+</div></dialog>
+<dialog id="dlgDelete"><form id="delForm"><h3>Delete your account?</h3><p>This can’t be undone. Enter your password to confirm.</p>
+  <input id="delPass" type="password" autocomplete="current-password" required><div class="row"><button class="danger">Delete Account</button><button type="button" data-close>Cancel</button></div></form></dialog>
+<dialog id="dlgShare"><h3>Share link</h3><div id="shareApps"></div>
+  <input id="shareUrl" readonly aria-label="Link">
+  <div class="row"><button id="shareCopy" type="button" class="primary">Copy link</button><button id="shareMore" type="button">More apps</button><button type="button" data-close>Close</button></div></dialog>
+<dialog id="dlgCreate"><form id="createForm">
+  <h3>Create room</h3>
+  <label>Room name<input id="crName" maxlength="32" required></label>
+  <label>Password (optional)<input id="crPass" type="password"></label>
+  <label>Players needed<select id="crCap"></select></label>
+  <label class="check"><input id="crPublic" type="checkbox" checked> Allow random players</label>
+  <div class="row"><button class="primary">Create</button><button type="button" data-close>Cancel</button></div>
+</form></dialog>
+<dialog id="dlgJoin"><form id="joinForm">
+  <h3>Join room</h3>
+  <label>Room code<input id="jnCode" maxlength="6" required></label>
+  <label>Password (if the room has one)<input id="jnPass" type="password"></label>
+  <div class="row"><button class="primary">Join</button><button type="button" data-close>Cancel</button></div>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
