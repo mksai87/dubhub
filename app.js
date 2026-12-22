@@ -352,7 +352,7 @@ async function show(startAt = 0, save = false, src = room, v = video) {
     rec.ondataavailable = e => chunks.push(e.data);
     rec.onstop = () => {
       if (id !== run) return;
-      Object.assign(el("a"), { href: URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })), download: "dub-dub-go." + (rec.mimeType.includes("mp4") ? "mp4" : "webm") }).click();
+      Object.assign(el("a"), { href: URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })), download: "Dub Hub." + (rec.mimeType.includes("mp4") ? "mp4" : "webm") }).click();
     };
     say("Saving. Keep this tab open until the clip ends.");
   }
@@ -511,7 +511,7 @@ $("chatForm").onsubmit = e => {
 $("btnLeave").onclick = async () => { await leave(); view("home"); };
 $("btnShare").onclick = () => share(location.href);
 function share(url) {
-  const u = encodeURIComponent(url), t = encodeURIComponent("Dub with me on Dub-Dub-Go"), both = `${t}%20${u}`;
+  const u = encodeURIComponent(url), t = encodeURIComponent("Dub with me on Dub Hub"), both = `${t}%20${u}`;
   const apps = {
     WhatsApp: `https://wa.me/?text=${both}`, Telegram: `https://t.me/share/url?url=${u}&text=${t}`,
     Messages: `sms:?&body=${both}`, Email: `mailto:?subject=${t}&body=${both}`,
@@ -520,7 +520,7 @@ function share(url) {
   $("shareApps").replaceChildren(...Object.entries(apps).map(([label, href]) => Object.assign(el("a", label), { href, target: "_blank", rel: "noopener" })));
   $("shareUrl").value = url;
   $("shareMore").hidden = !navigator.share;
-  $("shareMore").onclick = () => navigator.share({ title: "Dub-Dub-Go", url }).catch(() => {});
+  $("shareMore").onclick = () => navigator.share({ title: "Dub Hub", url }).catch(() => {});
   $("dlgShare").showModal();
 }
 $("shareCopy").onclick = async () => {
